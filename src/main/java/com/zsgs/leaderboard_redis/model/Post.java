@@ -1,5 +1,6 @@
 package com.zsgs.leaderboard_redis.model;
 
+import com.fasterxml.jackson.annotation.JsonBackReference;
 import jakarta.persistence.*;
 import lombok.*;
 
@@ -26,6 +27,9 @@ public class Post {
 
     // Many-to-One ownership backlink (Foreign Key column: user_id)
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "user_id", nullable = false)
+    @JoinColumn(name = "user_id", nullable = false,
+            foreignKey = @ForeignKey(name = "user_id_fk")
+    )
+    @JsonBackReference
     private User user;
 }

@@ -6,7 +6,12 @@ import java.util.ArrayList;
 import java.util.List;
 
 @Entity
-@Table(name = "users")
+@Table(name = "users",
+    uniqueConstraints = {
+        @UniqueConstraint(name = "uk_users_username", columnNames = {"username"}),
+        @UniqueConstraint(name = "uk_users_email", columnNames = {"email"})
+    }
+        )
 @Getter
 @Setter
 @NoArgsConstructor
@@ -15,17 +20,16 @@ import java.util.List;
 public class User {
 
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+    private String id;
 
-    @Column(nullable = false, unique = true)
+    @Column(nullable = false )
     private String username;
 
-    @Column(nullable = false, unique = true)
+    @Column(name = "email" ,nullable = false )
     private String email;
 
     // One-to-Many bidirectional link to Post
-    @OneToMany(mappedBy = "user", cascade = CascadeType.ALL, orphanRemoval = true)
+    @OneToMany(mappedBy = "user", cascade = CascadeType.ALL, orphanRemoval = true,fetch = FetchType.LAZY)
     @Builder.Default
     private List<Post> posts = new ArrayList<>();
 
